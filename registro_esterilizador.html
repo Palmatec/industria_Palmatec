@@ -106,6 +106,40 @@
       flex-wrap: wrap;
     }
 
+    .date-summary-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #F8FAFC;
+      border: 1px solid var(--border-color);
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+    .date-summary-control label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+    .date-summary-control input[type="date"] {
+      padding: 5px 9px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text-dark);
+    }
+    .total-esterilizador-pill {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #15803D;
+      background: #DCFCE7;
+      border: 1px solid #BBF7D0;
+      padding: 5px 12px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
     .btn-refresh-list {
       background-color: #FFFFFF;
       color: var(--primary-blue);
@@ -145,55 +179,6 @@
     }
     .btn-close-page:hover {
       background-color: #475569;
-    }
-
-    .filter-bar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 1rem;
-      padding: 0.75rem 1rem;
-      background: #F8FAFC;
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-    }
-    .filter-bar input,
-    .filter-bar select {
-      padding: 7px 11px;
-      border: 1px solid var(--border-color);
-      border-radius: 6px;
-      font-size: 0.85rem;
-      font-family: inherit;
-      background: #fff;
-      color: var(--text-dark);
-    }
-    .filter-bar input[type="text"] {
-      min-width: 210px;
-    }
-    .summary-badges {
-      margin-left: auto;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .total-esterilizador-pill {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #15803D;
-      background: #DCFCE7;
-      border: 1px solid #BBF7D0;
-      padding: 5px 14px;
-      border-radius: 20px;
-    }
-    .record-count-pill {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--primary-blue);
-      background: #EFF6FF;
-      padding: 5px 12px;
-      border-radius: 20px;
     }
 
     .top-scrollbar-wrap {
@@ -240,26 +225,10 @@
     }
     tbody tr:hover {
       background-color: #F8FAFC;
-      cursor: pointer;
     }
     tbody td:first-child {
       font-weight: 700;
       color: var(--text-dark);
-    }
-
-    .btn-edit-row {
-      background: #EFF6FF;
-      color: var(--primary-blue);
-      border: 1px solid #BFDBFE;
-      border-radius: 5px;
-      padding: 4px 10px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-edit-row:hover {
-      background: var(--primary-blue);
-      color: #FFFFFF;
     }
 
     .status-banner {
@@ -287,89 +256,6 @@
       color: #15803D;
       border: 1px solid #BBF7D0;
     }
-
-    /* Modal de Edición */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.65);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 1000;
-      padding: 1rem;
-    }
-    .edit-modal-card {
-      background: #FFFFFF;
-      width: 100%;
-      max-width: 920px;
-      max-height: 90vh;
-      overflow-y: auto;
-      border-radius: 12px;
-      padding: 1.75rem;
-      box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.25);
-    }
-    .edit-modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 0.85rem;
-      margin-bottom: 1.15rem;
-      border-bottom: 1px solid var(--border-color);
-    }
-    .edit-modal-header h3 {
-      color: var(--primary-blue);
-      font-size: 1.15rem;
-      font-weight: 700;
-    }
-    .edit-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 0.85rem;
-    }
-    .form-group label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      margin-bottom: 0.3rem;
-      color: var(--text-dark);
-    }
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid var(--border-color);
-      border-radius: 6px;
-      font-size: 0.86rem;
-      font-family: inherit;
-    }
-    .form-group input[readonly] {
-      background: #F1F5F9;
-      font-weight: 700;
-      color: var(--primary-blue);
-    }
-    .edit-modal-footer {
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-      margin-top: 1.35rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border-color);
-    }
-    .btn-save-edit {
-      background-color: var(--accent-green);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 6px;
-      padding: 9px 18px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-save-edit:hover {
-      background-color: var(--accent-green-hover);
-    }
   </style>
 </head>
 <body>
@@ -388,8 +274,13 @@
   <div class="main-container">
     <div class="card">
       <div class="records-header">
-        <h2>Registros Guardados (Ver y Modificar)</h2>
+        <h2>Registros Guardados</h2>
         <div class="records-actions">
+          <div class="date-summary-control">
+            <label for="fechaTotalSelect">Fecha:</label>
+            <input type="date" id="fechaTotalSelect" title="Seleccione una fecha para ver el total de esterilizador">
+            <span class="total-esterilizador-pill" id="totalEsterilizadorBadge">Total de esterilizador: 0</span>
+          </div>
           <button type="button" class="btn-refresh-list" id="btnActualizarLista" onclick="cargarRegistrosExcel()">
             Actualizar lista
           </button>
@@ -399,22 +290,6 @@
 
       <div id="statusBanner" class="status-banner info">Cargando registros desde Excel...</div>
 
-      <div class="filter-bar">
-        <input type="date" id="filtroFecha" title="Seleccionar fecha para ver el total de esterilizador">
-        <select id="filtroEsterilizador">
-          <option value="">Todos los esterilizadores</option>
-          <option value="1">Esterilizador Nº 1</option>
-          <option value="2">Esterilizador Nº 2</option>
-        </select>
-        <input type="text" id="filtroTexto" placeholder="Buscar operador, turno, observaciones...">
-        <button type="button" class="btn-refresh-list" onclick="limpiarFiltros()">Limpiar filtros</button>
-
-        <div class="summary-badges">
-          <span class="total-esterilizador-pill" id="totalEsterilizadorBadge">Total de esterilizador: 0</span>
-          <span class="record-count-pill" id="contadorRegistros">0 registros</span>
-        </div>
-      </div>
-
       <div class="top-scrollbar-wrap" id="topScrollWrap">
         <div class="top-scrollbar-inner" id="topScrollInner"></div>
       </div>
@@ -423,7 +298,6 @@
         <table id="tablaRegistros">
           <thead>
             <tr>
-              <th>Acción</th>
               <th>Id</th>
               <th>Fecha</th>
               <th>Hora_inicio</th>
@@ -455,7 +329,7 @@
           </thead>
           <tbody id="tbodyRegistros">
             <tr>
-              <td colspan="28" style="text-align:center; padding: 1.5rem; color: var(--text-muted);">
+              <td colspan="27" style="text-align:center; padding: 1.5rem; color: var(--text-muted);">
                 Cargando registros...
               </td>
             </tr>
@@ -465,155 +339,9 @@
     </div>
   </div>
 
-  <!-- Modal para Modificar Registro -->
-  <div class="modal-overlay" id="editModal" onclick="if(event.target===this) cerrarModalEdicion()">
-    <div class="edit-modal-card">
-      <div class="edit-modal-header">
-        <h3 id="editModalTitle">Modificar Registro #</h3>
-        <button type="button" class="btn-close-page" style="padding: 5px 12px;" onclick="cerrarModalEdicion()">Cerrar</button>
-      </div>
-
-      <form id="editForm" onsubmit="guardarEdicionRegistro(event)">
-        <input type="hidden" id="edit_Cantidad_esterilizador">
-
-        <div class="edit-grid">
-          <div class="form-group">
-            <label>Id (Clave de fila)</label>
-            <input type="text" id="edit_Id" readonly>
-          </div>
-          <div class="form-group">
-            <label>Fecha</label>
-            <input type="date" id="edit_Fecha" required>
-          </div>
-          <div class="form-group">
-            <label>Hora_inicio</label>
-            <input type="time" id="edit_Hora_inicio">
-          </div>
-          <div class="form-group">
-            <label>Hora_final</label>
-            <input type="time" id="edit_Hora_final">
-          </div>
-          <div class="form-group">
-            <label>Total_esterilizadores</label>
-            <input type="number" id="edit_Total_esterilizadores">
-          </div>
-          <div class="form-group">
-            <label>Turno</label>
-            <select id="edit_Turno">
-              <option value="Turno 1">Turno 1</option>
-              <option value="Turno 2">Turno 2</option>
-              <option value="Turno 3">Turno 3</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Operador</label>
-            <input type="text" id="edit_Operador">
-          </div>
-          <div class="form-group">
-            <label>Esterilizador</label>
-            <select id="edit_Esterilizador">
-              <option value="1">1</option>
-              <option value="2">2</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Tiempo_llenado_inicio</label>
-            <input type="time" id="edit_Tiempo_llenado_inicio">
-          </div>
-          <div class="form-group">
-            <label>Tiempo_llenado_final</label>
-            <input type="time" id="edit_Tiempo_llenado_final">
-          </div>
-          <div class="form-group">
-            <label>Tiempo_llenado_tiempo</label>
-            <input type="number" step="0.1" id="edit_Tiempo_llenado_tiempo">
-          </div>
-          <div class="form-group">
-            <label>Inicio_ciclo_esterilizacion</label>
-            <input type="time" id="edit_Inicio_ciclo_esterilizacion">
-          </div>
-          <div class="form-group">
-            <label>Desaireacion_tiempo</label>
-            <input type="number" step="1" id="edit_Desaireacion_tiempo">
-          </div>
-          <div class="form-group">
-            <label>Desaireacion_presion</label>
-            <input type="number" step="0.01" id="edit_Desaireacion_presion">
-          </div>
-          <div class="form-group">
-            <label>Primer_pico_tiempo</label>
-            <input type="number" step="1" id="edit_Primer_pico_tiempo">
-          </div>
-          <div class="form-group">
-            <label>Primer_pico_presion</label>
-            <input type="number" step="0.01" id="edit_Primer_pico_presion">
-          </div>
-          <div class="form-group">
-            <label>Segundo_pico_tiempo</label>
-            <input type="number" step="1" id="edit_Segundo_pico_tiempo">
-          </div>
-          <div class="form-group">
-            <label>Segundo_pico_presion</label>
-            <input type="number" step="0.01" id="edit_Segundo_pico_presion">
-          </div>
-          <div class="form-group">
-            <label>Sostenimiento_tiempo</label>
-            <input type="number" step="1" id="edit_Sostenimiento_tiempo">
-          </div>
-          <div class="form-group">
-            <label>Sostenimiento_presion</label>
-            <input type="number" step="0.01" id="edit_Sostenimiento_presion">
-          </div>
-          <div class="form-group">
-            <label>Final_ciclo_esterilizacion</label>
-            <input type="time" id="edit_Final_ciclo_esterilizacion">
-          </div>
-          <div class="form-group">
-            <label>Tiempo_ciclo_esterilizacion</label>
-            <input type="number" step="0.1" id="edit_Tiempo_ciclo_esterilizacion">
-          </div>
-          <div class="form-group">
-            <label>Tiempo_descarga_inicio</label>
-            <input type="time" id="edit_Tiempo_descarga_inicio">
-          </div>
-          <div class="form-group">
-            <label>Tiempo_descarga_final</label>
-            <input type="time" id="edit_Tiempo_descarga_final">
-          </div>
-          <div class="form-group">
-            <label>Tiempo_descarga_tiempo</label>
-            <input type="number" step="0.1" id="edit_Tiempo_descarga_tiempo">
-          </div>
-          <div class="form-group">
-            <label>Porcentaje_descarga</label>
-            <select id="edit_Porcentaje_descarga" onchange="recalcularCantidadEdicion()">
-              <option value="100%">100%</option>
-              <option value="75%">75%</option>
-              <option value="50%">50%</option>
-              <option value="25%">25%</option>
-              <option value="0%">0%</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-group" style="margin-top: 0.85rem;">
-          <label>Observaciones</label>
-          <textarea rows="2" id="edit_Observaciones"></textarea>
-        </div>
-
-        <div class="edit-modal-footer">
-          <button type="button" class="btn-close-page" onclick="cerrarModalEdicion()">Cancelar</button>
-          <button type="submit" class="btn-save-edit" id="btnGuardarEdicion">Guardar cambios</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <script>
     const LISTAR_REGISTROS_FLOW_URL = "https://default6f0898866713470696445eefd6431b.6b.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/24/workflows/bb6cf9e5a4934951ad74a27578464afc/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=1soEd94-B2pgZIGfkSFsBfwHd8JDRIaLvaufZMXva4c";
-    const ACTUALIZAR_REGISTRO_FLOW_URL = "";
 
-    // Columnas visibles en la tabla (sin Cantidad_esterilizador)
     const COLUMNAS_TABLA_VISIBLES = [
       "Id",
       "Fecha",
@@ -641,13 +369,6 @@
       "Tiempo_descarga_final",
       "Tiempo_descarga_tiempo",
       "Porcentaje_descarga",
-      "Observaciones"
-    ];
-
-    // Columnas completas para sincronizar con Excel al guardar edición
-    const COLUMNAS_EXCEL_COMPLETAS = [
-      ...COLUMNAS_TABLA_VISIBLES.slice(0, 26),
-      "Cantidad_esterilizador",
       "Observaciones"
     ];
 
@@ -716,12 +437,47 @@
       return isNaN(numPct) ? 0 : numPct / 100;
     }
 
-    // Normaliza fechas que puedan venir como "2026-12-09T00:00:00Z" o "2026-12-09"
     function normalizarFechaISO(fechaVal) {
       const str = String(fechaVal || "").trim();
       if (!str) return "";
       if (str.includes("T")) return str.split("T")[0];
+      if (/^\d{5}(\.\d+)?$/.test(str)) {
+        const serial = Math.floor(Number(str));
+        const utcDays = serial - 25569;
+        const d = new Date(utcDays * 86400 * 1000);
+        if (!isNaN(d.getTime())) {
+          return d.toISOString().split("T")[0];
+        }
+      }
       return str;
+    }
+
+    function extraerListaDesdeRespuesta(data) {
+      if (Array.isArray(data)) return data;
+      if (!data || typeof data !== "object") return [];
+      if (Array.isArray(data.value)) return data.value;
+      if (Array.isArray(data.registros)) return data.registros;
+      if (data.body && Array.isArray(data.body.value)) return data.body.value;
+      if (data.d && Array.isArray(data.d.results)) return data.d.results;
+      for (const key of Object.keys(data)) {
+        if (Array.isArray(data[key])) return data[key];
+      }
+      return [];
+    }
+
+    function actualizarTotalPorFecha() {
+      const fechaSel = document.getElementById("fechaTotalSelect").value;
+      const badge = document.getElementById("totalEsterilizadorBadge");
+
+      if (!fechaSel) {
+        const totalGeneral = registrosCargados.reduce((acc, row) => acc + obtenerValorCantidadFila(row), 0);
+        badge.textContent = `Total de esterilizador: ${Number(totalGeneral.toFixed(2))}`;
+        return;
+      }
+
+      const coincidencias = registrosCargados.filter(row => normalizarFechaISO(row.Fecha) === fechaSel);
+      const totalDia = coincidencias.reduce((acc, row) => acc + obtenerValorCantidadFila(row), 0);
+      badge.textContent = `Total de esterilizador (${fechaSel}): ${Number(totalDia.toFixed(2))}`;
     }
 
     async function cargarRegistrosExcel() {
@@ -731,13 +487,6 @@
       mostrarBanner("Consultando registros en Excel (SharePoint)...", "info");
 
       try {
-        if (!LISTAR_REGISTROS_FLOW_URL || LISTAR_REGISTROS_FLOW_URL.trim() === "") {
-          registrosCargados = JSON.parse(localStorage.getItem("palmatec_es01_sp_history_v4") || "[]");
-          renderizarTabla();
-          mostrarBanner("Mostrando respaldo local. Pega la URL de Power Automate en LISTAR_REGISTROS_FLOW_URL para leer directamente desde Excel.", "info");
-          return;
-        }
-
         const response = await fetch(LISTAR_REGISTROS_FLOW_URL, {
           method: "POST",
           cache: "no-store",
@@ -746,15 +495,22 @@
         });
 
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const data = await response.json();
+        const rawText = await response.text();
+        const data = rawText ? JSON.parse(rawText) : [];
 
-        const lista = Array.isArray(data) ? data : (data.registros || data.value || []);
+        const lista = extraerListaDesdeRespuesta(data);
         registrosCargados = lista
           .map(item => ({ ...item, Fecha: normalizarFechaISO(item.Fecha) }))
           .sort((a, b) => Number(b.Id || 0) - Number(a.Id || 0));
 
         renderizarTabla();
-        mostrarBanner(`Lista actualizada correctamente (${registrosCargados.length} registros cargados).`, "success");
+        actualizarTotalPorFecha();
+
+        if (registrosCargados.length === 0) {
+          mostrarBanner("El flujo respondió sin filas (0 registros).", "error");
+        } else {
+          mostrarBanner(`Lista actualizada correctamente (${registrosCargados.length} registros cargados).`, "success");
+        }
       } catch (err) {
         console.error("Error cargando lista:", err);
         mostrarBanner(`Error al cargar registros desde Power Automate: ${err.message}`, "error");
@@ -766,37 +522,12 @@
 
     function renderizarTabla() {
       const tbody = document.getElementById("tbodyRegistros");
-      const fFecha = document.getElementById("filtroFecha").value;
-      const fEst = document.getElementById("filtroEsterilizador").value;
-      const fTexto = document.getElementById("filtroTexto").value.trim().toLowerCase();
 
-      const filtrados = registrosCargados.filter(row => {
-        if (fFecha && normalizarFechaISO(row.Fecha) !== fFecha) return false;
-        if (fEst && String(row.Esterilizador || "") !== fEst) return false;
-        if (fTexto) {
-          const contenido = [row.Id, row.Operador, row.Turno, row.Observaciones, row.Fecha]
-            .join(" ")
-            .toLowerCase();
-          if (!contenido.includes(fTexto)) return false;
-        }
-        return true;
-      });
-
-      const totalEsterilizador = filtrados.reduce((acc, row) => acc + obtenerValorCantidadFila(row), 0);
-      const totalFormateado = Number(totalEsterilizador.toFixed(2));
-
-      const totalBadge = document.getElementById("totalEsterilizadorBadge");
-      totalBadge.textContent = fFecha
-        ? `Total de esterilizador (${fFecha}): ${totalFormateado}`
-        : `Total de esterilizador: ${totalFormateado}`;
-
-      document.getElementById("contadorRegistros").textContent = `${filtrados.length} registros`;
-
-      if (filtrados.length === 0) {
+      if (registrosCargados.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="28" style="text-align:center; padding: 1.5rem; color: var(--text-muted);">
-              No se encontraron registros para mostrar.
+            <td colspan="27" style="text-align:center; padding: 1.5rem; color: var(--text-muted);">
+              No hay registros para mostrar.
             </td>
           </tr>
         `;
@@ -804,105 +535,19 @@
         return;
       }
 
-      tbody.innerHTML = filtrados.map(row => {
+      tbody.innerHTML = registrosCargados.map(row => {
         const celdas = COLUMNAS_TABLA_VISIBLES.map(col => `<td>${escapeHtml(row[col])}</td>`).join("");
-        return `
-          <tr onclick="abrirModalEdicion('${escapeHtml(row.Id)}')">
-            <td onclick="event.stopPropagation()">
-              <button type="button" class="btn-edit-row" onclick="abrirModalEdicion('${escapeHtml(row.Id)}')">Editar</button>
-            </td>
-            ${celdas}
-          </tr>
-        `;
+        return `<tr>${celdas}</tr>`;
       }).join("");
 
       sincronizarScrollbars();
     }
 
-    function limpiarFiltros() {
-      document.getElementById("filtroFecha").value = "";
-      document.getElementById("filtroEsterilizador").value = "";
-      document.getElementById("filtroTexto").value = "";
-      renderizarTabla();
-    }
-
-    function recalcularCantidadEdicion() {
-      const pct = document.getElementById("edit_Porcentaje_descarga").value;
-      const mapa = { "100%": "1", "75%": "0.75", "50%": "0.5", "25%": "0.25", "0%": "0" };
-      document.getElementById("edit_Cantidad_esterilizador").value = mapa[pct] ?? "0";
-    }
-
-    function abrirModalEdicion(idRegistro) {
-      const registro = registrosCargados.find(r => String(r.Id) === String(idRegistro));
-      if (!registro) return;
-
-      document.getElementById("editModalTitle").textContent = `Modificar Registro #${registro.Id}`;
-
-      COLUMNAS_EXCEL_COMPLETAS.forEach(col => {
-        const el = document.getElementById(`edit_${col}`);
-        if (el) {
-          el.value = registro[col] !== undefined && registro[col] !== null ? String(registro[col]) : "";
-        }
-      });
-
-      recalcularCantidadEdicion();
-      document.getElementById("editModal").style.display = "flex";
-    }
-
-    function cerrarModalEdicion() {
-      document.getElementById("editModal").style.display = "none";
-    }
-
-    async function guardarEdicionRegistro(event) {
-      event.preventDefault();
-      const btnGuardar = document.getElementById("btnGuardarEdicion");
-      btnGuardar.disabled = true;
-      btnGuardar.textContent = "Guardando...";
-
-      recalcularCantidadEdicion();
-
-      const registroActualizado = {};
-      COLUMNAS_EXCEL_COMPLETAS.forEach(col => {
-        const el = document.getElementById(`edit_${col}`);
-        registroActualizado[col] = el ? el.value.trim() : "";
-      });
-
-      try {
-        if (!ACTUALIZAR_REGISTRO_FLOW_URL || ACTUALIZAR_REGISTRO_FLOW_URL.trim() === "") {
-          throw new Error("Falta configurar ACTUALIZAR_REGISTRO_FLOW_URL en el HTML.");
-        }
-
-        const response = await fetch(ACTUALIZAR_REGISTRO_FLOW_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(registroActualizado)
-        });
-
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-
-        const index = registrosCargados.findIndex(r => String(r.Id) === String(registroActualizado.Id));
-        if (index !== -1) {
-          registrosCargados[index] = registroActualizado;
-        }
-
-        renderizarTabla();
-        cerrarModalEdicion();
-        mostrarBanner(`Registro #${registroActualizado.Id} actualizado con éxito en Excel.`, "success");
-      } catch (err) {
-        alert(`No se pudo actualizar el registro: ${err.message}`);
-      } finally {
-        btnGuardar.disabled = false;
-        btnGuardar.textContent = "Guardar cambios";
-      }
-    }
-
-    document.getElementById("filtroFecha").addEventListener("change", renderizarTabla);
-    document.getElementById("filtroEsterilizador").addEventListener("change", renderizarTabla);
-    document.getElementById("filtroTexto").addEventListener("input", renderizarTabla);
+    document.getElementById("fechaTotalSelect").addEventListener("change", actualizarTotalPorFecha);
     window.addEventListener("resize", sincronizarScrollbars);
 
     validarAccesoAdministrador();
     cargarRegistrosExcel();
   </script>
 </body>
-</html>
+</html>  
