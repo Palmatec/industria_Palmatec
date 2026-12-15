@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registros Guardados - Digestión y Prensado (FR-IN-PA-DI-01) - Palmatec</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-blue: #004085;
+      --primary-dark: #002752;
+      --accent-green: #76BC21;
+      --accent-green-hover: #619c1b;
+      --bg-light: #F8FAFC;
+      --card-bg: #FFFFFF;
+      --text-dark: #1E293B;
+      --text-muted: #64748B;
+      --border-color: #E2E8F0;
+      --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
+
+    header {
+      background: #fff;
+      padding: 1.1rem 2rem;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    header img {
+      height: 48px;
+      object-fit: contain;
+    }
+    .logo-fallback {
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: var(--primary-blue);
+      letter-spacing: 0.5px;
+      display: none;
+      align-items: center;
+    }
+    .header-title {
+      font-size: 1.1rem;
+      color: var(--primary-blue);
+      font-weight: 600;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-back-module {
+      background-color: var(--primary-blue);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 20px;
+      transition: background-color 0.2s;
+    }
+    .btn-back-module:hover {
+      background-color: var(--primary-dark);
+    }
+    .doc-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: #F1F5F9;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+
+    .main-container {
+      max-width: 1460px;
+      margin: 1.75rem auto 3rem;
+      padding: 0 1.25rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-color);
+    }
+
+    .records-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 1rem;
+    }
+    .records-header h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+    .records-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .date-summary-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #F8FAFC;
+      border: 1px solid var(--border-color);
+      padding: 5px 10px;
+      border-radius: 8px;
+      flex-wrap: wrap;
+    }
+    .date-summary-control label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+    .date-summary-control input[type="date"] {
+      padding: 5px 9px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text-dark);
+    }
+    .btn-clear-date {
+      background: #E2E8F0;
+      color: var(--text-dark);
+      border: none;
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      display: none;
+      transition: background-color 0.2s;
+    }
+    .btn-clear-date:hover {
+      background: #CBD5E1;
+    }
+    .summary-pill {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #15803D;
+      background: #DCFCE7;
+      border: 1px solid #BBF7D0;
+      padding: 5px 12px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    .summary-pill.paro {
+      color: #B45309;
+      background: #FEF3C7;
+      border-color: #FDE68A;
+    }
+
+    .btn-refresh-list {
+      background-color: #FFFFFF;
+      color: var(--primary-blue);
+      border: 1px solid #BFDBFE;
+      border-radius: 6px;
+      padding: 8px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+    .btn-refresh-list:hover:not(:disabled) {
+      background-color: #EFF6FF;
+      border-color: var(--primary-blue);
+    }
+    .btn-refresh-list:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* Barra horizontal superior siempre visible */
+    .top-scrollbar-wrap {
+      overflow-x: auto;
+      overflow-y: hidden;
+      height: 16px;
+      margin-bottom: 6px;
+      border-radius: 8px;
+      background: #F1F5F9;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border: 1px solid var(--border-color);
+    }
+    .top-scrollbar-inner {
+      height: 1px;
+    }
+
+    /* Contenedor con barra vertical para bajar datos sin perder la barra superior */
+    .table-container {
+      width: 100%;
+      max-height: 62vh;
+      overflow-x: auto;
+      overflow-y: auto;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background: #FFFFFF;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+    thead th {
+      background-color: #EFF6FF;
+      color: var(--primary-blue);
+      font-weight: 700;
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 2px solid #DBEAFE;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    tbody td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-dark);
+    }
+    tbody tr:hover {
+      background-color: #F8FAFC;
+    }
+    tbody td:first-child {
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .status-banner {
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      display: none;
+    }
+    .status-banner.info {
+      display: block;
+      background: #EFF6FF;
+      color: var(--primary-blue);
+      border: 1px solid #BFDBFE;
+    }
+    .status-banner.error {
+      display: block;
+      background: #FEF2F2;
+      color: #B91C1C;
+      border: 1px solid #FECACA;
+    }
+    .status-banner.success {
+      display: block;
+      background: #DCFCE7;
+      color: #15803D;
+      border: 1px solid #BBF7D0;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-left">
+      <img src="https://wppalmatec.azurewebsites.net/wp-content/uploads/2022/07/1-palmateclogo.png" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';" alt="Palmatec">
+      <div id="logoFallback" class="logo-fallback">PALMATEC</div>
+      <div class="header-title">Control Proceso de Digestión y Prensado — Historial</div>
+    </div>
+    <div class="header-right">
+      <a href="digestion_prensado.html" class="btn-back-module">← Volver al formulario</a>
+      <div class="doc-badge">
+        <span><strong>Código:</strong> FR-IN-PA-DI-01 | <strong>Rol:</strong> Administrador</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="main-container">
+    <div class="card">
+      <div class="records-header">
+        <h2>Registros Guardados</h2>
+        <div class="records-actions">
+          <div class="date-summary-control">
+            <label for="fechaFiltroSelect">Fecha:</label>
+            <input type="date" id="fechaFiltroSelect" title="Seleccione una fecha para filtrar registros">
+            <button type="button" class="btn-clear-date" id="btnLimpiarFecha" title="Mostrar todas las fechas">Limpiar</button>
+            <span class="summary-pill" id="totalProduccionBadge">H/Producción: 0</span>
+            <span class="summary-pill paro" id="totalParoBadge">H/Paro: 0</span>
+          </div>
+          <button type="button" class="btn-refresh-list" id="btnActualizarLista" onclick="cargarRegistrosExcel()">
+            Actualizar lista
+          </button>
+        </div>
+      </div>
+
+      <div id="statusBanner" class="status-banner info">Cargando registros desde Excel...</div>
+
+      <div class="top-scrollbar-wrap" id="topScrollWrap">
+        <div class="top-scrollbar-inner" id="topScrollInner"></div>
+      </div>
+
+      <div class="table-container" id="tableContainer">
+        <table id="tablaRegistros">
+          <thead>
+            <tr>
+              <th>Id</th>
+              <th>Fecha</th>
+              <th>Op_t1</th>
+              <th>Op_t2</th>
+              <th>Op_t3</th>
+              <th>Hora</th>
+              <th>Hora(t)</th>
+              <th>Temperatura_digestor</th>
+              <th>Ac</th>
+              <th>I-liv</th>
+              <th>Agua</th>
+              <th>L.pes</th>
+              <th>Control_amperios</th>
+              <th>Control_presion_hidraulica</th>
+              <th>Nivel_aceite_hidraulico</th>
+              <th>Nivel_llenado_digestor</th>
+              <th>Inicio_proceso</th>
+              <th>Fin_proceso</th>
+              <th>Detalle_motivo_tiempo_paro</th>
+              <th>Inicio</th>
+              <th>Final</th>
+              <th>H/produccion</th>
+              <th>h/paro</th>
+              <th>Act.Banda_trasportadora</th>
+              <th>Act.tornillo_sinfin</th>
+              <th>Act.elevador</th>
+              <th>Act.desfrutadora</th>
+              <th>Observaciones</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyRegistros">
+            <tr>
+              <td colspan="28" style="text-align:center; padding: 1.5rem; color: var(--text-muted);">
+                Cargando registros...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LISTAR_REGISTROS_DIGESTION_URL = "https://default6f0898866713470696445eefd6431b.6b.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/18/workflows/cc983b66bfc646faa87b353dafc81ba2/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=f2EhQYGcwiH25NhkLkZV-H5-CiCtK5Fxsj_kpDymFLc";
+
+    const COLUMNAS_TABLA_VISIBLES = [
+      "Id",
+      "Fecha",
+      "Op_t1",
+      "Op_t2",
+      "Op_t3",
+      "Hora",
+      "Hora(t)",
+      "Temperatura_digestor",
+      "Ac",
+      "I-liv",
+      "Agua",
+      "L.pes",
+      "Control_amperios",
+      "Control_presion_hidraulica",
+      "Nivel_aceite_hidraulico",
+      "Nivel_llenado_digestor",
+      "Inicio_proceso",
+      "Fin_proceso",
+      "Detalle_motivo_tiempo_paro",
+      "Inicio",
+      "Final",
+      "H/produccion",
+      "h/paro",
+      "Act.Banda_trasportadora",
+      "Act.tornillo_sinfin",
+      "Act.elevador",
+      "Act.desfrutadora",
+      "Observaciones"
+    ];
+
+    let registrosCargados = [];
+
+    function validarAccesoAdministrador() {
+      let esAdmin = false;
+      try {
+        const rol = (sessionStorage.getItem("palmatec_rol_activo") || "").trim().toLowerCase();
+        if (rol === "administrador") {
+          esAdmin = true;
+        } else {
+          const raw = sessionStorage.getItem("palmatec_supabase_session_v1");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (String(parsed.rol || parsed.areaNombre || "").trim().toLowerCase() === "administrador") {
+              esAdmin = true;
+            }
+          }
+        }
+      } catch (e) {
+        esAdmin = false;
+      }
+
+      if (!esAdmin) {
+        alert("Acceso restringido. Solo usuarios con Área Administrador pueden ver este módulo.");
+        window.location.href = "index.html";
+      }
+    }
+
+    function mostrarBanner(mensaje, tipo = "info") {
+      const banner = document.getElementById("statusBanner");
+      banner.className = `status-banner ${tipo}`;
+      banner.textContent = mensaje;
+    }
+
+    function sincronizarScrollbars() {
+      const topWrap = document.getElementById("topScrollWrap");
+      const topInner = document.getElementById("topScrollInner");
+      const tableCont = document.getElementById("tableContainer");
+      const table = document.getElementById("tablaRegistros");
+
+      topInner.style.width = table.scrollWidth + "px";
+
+      topWrap.onscroll = () => { tableCont.scrollLeft = topWrap.scrollLeft; };
+      tableCont.onscroll = () => { topWrap.scrollLeft = tableCont.scrollLeft; };
+    }
+
+    function escapeHtml(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function normalizarFechaISO(fechaVal) {
+      const str = String(fechaVal || "").trim();
+      if (!str) return "";
+      if (str.includes("T")) return str.split("T")[0];
+      if (/^\d{5}(\.\d+)?$/.test(str)) {
+        const serial = Math.floor(Number(str));
+        const utcDays = serial - 25569;
+        const d = new Date(utcDays * 86400 * 1000);
+        if (!isNaN(d.getTime())) {
+          return d.toISOString().split("T")[0];
+        }
+      }
+      return str;
+    }
+
+    function normalizarHoraTexto(horaVal) {
+      const str = String(horaVal ?? "").trim();
+      if (!str) return "";
+      // Si Excel devuelve fracción decimal del día (ej. 0.4701388 -> 11:17)
+      if (/^0\.\d+$/.test(str)) {
+        const totalSeconds = Math.round(Number(str) * 86400);
+        const hh = String(Math.floor(totalSeconds / 3600) % 24).padStart(2, "0");
+        const mm = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
+        return `${hh}:${mm}`;
+      }
+      // Si viene como fecha ISO con hora (1899-12-30T11:17:00.000Z)
+      if (str.includes("T")) {
+        const timePart = str.split("T")[1] || "";
+        return timePart.slice(0, 5);
+      }
+      return str;
+    }
+
+    function extraerListaDesdeRespuesta(data) {
+      if (Array.isArray(data)) return data;
+      if (!data || typeof data !== "object") return [];
+      if (Array.isArray(data.value)) return data.value;
+      if (Array.isArray(data.registros)) return data.registros;
+      if (data.body && Array.isArray(data.body.value)) return data.body.value;
+      if (data.d && Array.isArray(data.d.results)) return data.d.results;
+      for (const key of Object.keys(data)) {
+        if (Array.isArray(data[key])) return data[key];
+      }
+      return [];
+    }
+
+    function calcularTotalesHorimetro(filas) {
+      // Agrupa por jornada (Fecha + Hora + Inicio + Final) para no sumar doble si hay varias líneas horarias en un mismo envío
+      const jornadasVistas = new Set();
+      let totalProd = 0;
+      let totalParo = 0;
+
+      filas.forEach(row => {
+        const hProd = parseFloat(String(row["H/produccion"] ?? "").replace(",", "."));
+        const hParo = parseFloat(String(row["h/paro"] ?? "").replace(",", "."));
+        const claveJornada = `${row.Fecha || ""}|${row.Hora || ""}|${row.Inicio || ""}|${row.Final || ""}|${row["H/produccion"] || ""}|${row["h/paro"] || ""}`;
+
+        if (!jornadasVistas.has(claveJornada)) {
+          jornadasVistas.add(claveJornada);
+          if (!isNaN(hProd)) totalProd += hProd;
+          if (!isNaN(hParo)) totalParo += hParo;
+        }
+      });
+
+      return {
+        prod: Number(totalProd.toFixed(2)),
+        paro: Number(totalParo.toFixed(2))
+      };
+    }
+
+    function aplicarFiltroYResumenPorFecha() {
+      const fechaSel = document.getElementById("fechaFiltroSelect").value;
+      const prodBadge = document.getElementById("totalProduccionBadge");
+      const paroBadge = document.getElementById("totalParoBadge");
+      const btnLimpiar = document.getElementById("btnLimpiarFecha");
+
+      if (!fechaSel) {
+        btnLimpiar.style.display = "none";
+        const totales = calcularTotalesHorimetro(registrosCargados);
+        prodBadge.textContent = `H/Producción: ${totales.prod}`;
+        paroBadge.textContent = `H/Paro: ${totales.paro}`;
+        renderizarTabla(registrosCargados);
+        return;
+      }
+
+      btnLimpiar.style.display = "inline-block";
+      const coincidencias = registrosCargados.filter(row => normalizarFechaISO(row.Fecha) === fechaSel);
+      const totales = calcularTotalesHorimetro(coincidencias);
+      prodBadge.textContent = `H/Producción (${fechaSel}): ${totales.prod}`;
+      paroBadge.textContent = `H/Paro (${fechaSel}): ${totales.paro}`;
+      renderizarTabla(coincidencias, fechaSel);
+    }
+
+    async function cargarRegistrosExcel() {
+      const btn = document.getElementById("btnActualizarLista");
+      btn.disabled = true;
+      btn.textContent = "Actualizando...";
+      mostrarBanner("Consultando registros en Excel (SharePoint)...", "info");
+
+      try {
+        const response = await fetch(LISTAR_REGISTROS_DIGESTION_URL, {
+          method: "POST",
+          cache: "no-store",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ accion: "listar" })
+        });
+
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const rawText = await response.text();
+        const data = rawText ? JSON.parse(rawText) : [];
+
+        const lista = extraerListaDesdeRespuesta(data);
+        registrosCargados = lista
+          .map(item => ({
+            ...item,
+            Fecha: normalizarFechaISO(item.Fecha),
+            Hora: normalizarHoraTexto(item.Hora),
+            "Hora(t)": normalizarHoraTexto(item["Hora(t)"]),
+            Inicio_proceso: normalizarHoraTexto(item.Inicio_proceso),
+            Fin_proceso: normalizarHoraTexto(item.Fin_proceso)
+          }))
+          .sort((a, b) => Number(b.Id || 0) - Number(a.Id || 0));
+
+        aplicarFiltroYResumenPorFecha();
+
+        if (registrosCargados.length === 0) {
+          mostrarBanner("El flujo respondió sin filas (0 registros).", "error");
+        } else {
+          mostrarBanner(`Lista actualizada correctamente (${registrosCargados.length} filas cargadas).`, "success");
+        }
+      } catch (err) {
+        console.error("Error cargando lista:", err);
+        mostrarBanner(`Error al cargar registros desde Power Automate: ${err.message}`, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Actualizar lista";
+      }
+    }
+
+    function renderizarTabla(listaMostrar = registrosCargados, fechaFiltrada = "") {
+      const tbody = document.getElementById("tbodyRegistros");
+
+      if (listaMostrar.length === 0) {
+        const mensajeVacio = fechaFiltrada
+          ? `No hay registros para la fecha ${fechaFiltrada}.`
+          : "No hay registros para mostrar.";
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="28" style="text-align:center; padding: 1.5rem; color: var(--text-muted);">
+              ${mensajeVacio}
+            </td>
+          </tr>
+        `;
+        sincronizarScrollbars();
+        return;
+      }
+
+      tbody.innerHTML = listaMostrar.map(row => {
+        const celdas = COLUMNAS_TABLA_VISIBLES.map(col => `<td>${escapeHtml(row[col])}</td>`).join("");
+        return `<tr>${celdas}</tr>`;
+      }).join("");
+
+      sincronizarScrollbars();
+    }
+
+    document.getElementById("fechaFiltroSelect").addEventListener("change", aplicarFiltroYResumenPorFecha);
+    document.getElementById("btnLimpiarFecha").addEventListener("click", () => {
+      document.getElementById("fechaFiltroSelect").value = "";
+      aplicarFiltroYResumenPorFecha();
+    });
+    window.addEventListener("resize", sincronizarScrollbars);
+
+    validarAccesoAdministrador();
+    cargarRegistrosExcel();
+  </script>
+</body>
+</html>
